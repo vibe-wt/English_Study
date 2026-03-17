@@ -24,7 +24,7 @@ export async function POST(request: Request, context: RouteContext) {
   }
 
   try {
-    const transcript = addLearnerTurn(sessionId, body.text ?? "");
+    const transcript = await addLearnerTurn(sessionId, body.text ?? "");
 
     return NextResponse.json({
       sessionId,

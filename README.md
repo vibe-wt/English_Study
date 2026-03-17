@@ -60,11 +60,38 @@ npm run dev
 ## Environment variables
 
 See [`.env.example`](/Users/wutong/Code/English_Study/.env.example).
+Use [`.env.local`](/Users/wutong/Code/English_Study/.env.local) for real secrets. Keep `.env.example` as placeholders only.
 
 - `AI_PROVIDER`: current provider switch, defaults to `mock`
-- `OPENAI_API_KEY`: reserved for a future real LLM provider
+- `DASHSCOPE_API_KEY`: API key for Aliyun Bailian
+- `DASHSCOPE_BASE_URL`: defaults to the Beijing compatible endpoint
+- `DASHSCOPE_MODEL`: defaults to `qwen-plus`
+- `OPENAI_API_KEY` / `OPENAI_BASE_URL` / `OPENAI_MODEL`: optional generic OpenAI-compatible fallback
 - `DATABASE_URL`: reserved for persistence phase
 - `STT_PROVIDER` / `TTS_PROVIDER`: reserved for future speech pipeline work
+
+To enable the real Bailian-backed coach:
+
+```bash
+cp .env.example .env.local
+```
+
+Then set:
+
+```bash
+AI_PROVIDER=dashscope
+DASHSCOPE_API_KEY=your_key_here
+DASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+DASHSCOPE_MODEL=qwen-plus
+```
+
+For Singapore region, set:
+
+```bash
+DASHSCOPE_BASE_URL=https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+```
+
+If the compatible chat request fails or no key is configured, the app falls back to the mock provider so the MVP remains runnable.
 
 ## Main flow
 
@@ -109,7 +136,8 @@ English_Study/
 
 - The app currently stores sessions in memory so the project stays runnable without infrastructure.
 - `lib/ai-service.ts` defines the coach provider contract.
-- `lib/mock-ai-service.ts` supplies the current mock implementation.
+- `lib/mock-ai-service.ts` supplies the fallback mock implementation.
+- `lib/openai-provider.ts` supplies the real OpenAI-compatible implementation, now configured for Aliyun Bailian by default.
 - [`db/schema.sql`](/Users/wutong/Code/English_Study/db/schema.sql) contains the persistence-ready relational schema for `users`, `sessions`, `utterances`, `feedback_reports`, `flashcards`, `review_logs`, and `learning_stats`.
 
 ## Assumptions

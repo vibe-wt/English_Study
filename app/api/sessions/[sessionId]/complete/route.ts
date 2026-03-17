@@ -12,7 +12,7 @@ export async function POST(_request: Request, context: RouteContext) {
   const { sessionId } = await context.params;
 
   try {
-    const record = completePracticeSession(sessionId);
+    const record = await completePracticeSession(sessionId);
 
     return NextResponse.json(record);
   } catch (error) {

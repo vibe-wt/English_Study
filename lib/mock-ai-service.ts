@@ -358,8 +358,8 @@ export function inferTopicLabel(transcript: ChatMessage[]): string {
 
 export const mockCoachProvider = {
   createOpeningMessage,
-  generateCoachReply,
-  generateFeedbackReport,
-  generateFlashcards,
+  generateCoachReply: async (transcript: ChatMessage[]) => generateCoachReply(transcript),
+  generateFeedbackReport: async (transcript: ChatMessage[]) => generateFeedbackReport(transcript),
+  generateFlashcards: async (transcript: ChatMessage[]) => generateFlashcards(transcript),
   inferTopicLabel,
 };

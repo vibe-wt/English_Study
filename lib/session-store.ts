@@ -1,4 +1,10 @@
 import { getCoachProvider } from "@/lib/ai-service";
+import {
+  createOpeningMessage as createMockOpeningMessage,
+  generateCoachReply as generateMockCoachReply,
+  generateFeedbackReport as generateMockFeedbackReport,
+  generateFlashcards as generateMockFlashcards,
+} from "@/lib/mock-ai-service";
 import type {
   ChatMessage,
   DashboardSnapshot,
@@ -45,20 +51,18 @@ function buildSeedRecord(
   durationMinutes: number,
   learnerAnswers: string[],
 ): SessionRecord {
-  const transcript: ChatMessage[] = [
-    createMessage("coach", coachProvider.createOpeningMessage(topic), createdAt),
-  ];
+  const transcript: ChatMessage[] = [createMessage("coach", createMockOpeningMessage(topic), createdAt)];
 
   learnerAnswers.forEach((answer, index) => {
     transcript.push(createMessage("learner", answer, createdAt));
 
     if (index < learnerAnswers.length - 1) {
-      transcript.push(createMessage("coach", coachProvider.generateCoachReply(transcript), createdAt));
+      transcript.push(createMessage("coach", generateMockCoachReply(transcript), createdAt));
     }
   });
 
-  const feedback = coachProvider.generateFeedbackReport(transcript);
-  const flashcards = coachProvider.generateFlashcards(transcript);
+  const feedback = generateMockFeedbackReport(transcript);
+  const flashcards = generateMockFlashcards(transcript);
 
   return {
     id,
@@ -124,7 +128,7 @@ export function createPracticeSession(topicHint?: string, inputMode: SessionInpu
   };
 }
 
-export function addLearnerTurn(sessionId: string, text: string): ChatMessage[] {
+export async function addLearnerTurn(sessionId: string, text: string): Promise<ChatMessage[]> {
   const session = store.activeSessions.get(sessionId);
 
   if (!session) {
@@ -138,7 +142,9 @@ export function addLearnerTurn(sessionId: string, text: string): ChatMessage[] {
   }
 
   session.transcript.push(createMessage("learner", trimmedText));
-  session.transcript.push(createMessage("coach", coachProvider.generateCoachReply(session.transcript)));
+  session.transcript.push(
+    createMessage("coach", await coachProvider.generateCoachReply(session.transcript)),
+  );
 
   return [...session.transcript];
 }
@@ -156,7 +162,7 @@ function buildSummary(record: SessionRecord): SessionSummary {
   };
 }
 
-export function completePracticeSession(sessionId: string): SessionRecord {
+export async function completePracticeSession(sessionId: string): Promise<SessionRecord> {
   const session = store.activeSessions.get(sessionId);
 
   if (!session) {
@@ -170,8 +176,8 @@ export function completePracticeSession(sessionId: string): SessionRecord {
   }
 
   const topic = session.topicHint ?? coachProvider.inferTopicLabel(session.transcript);
-  const feedback = coachProvider.generateFeedbackReport(session.transcript);
-  const flashcards = coachProvider.generateFlashcards(session.transcript);
+  const feedback = await coachProvider.generateFeedbackReport(session.transcript);
+  const flashcards = await coachProvider.generateFlashcards(session.transcript);
   const durationMinutes = Math.max(5, Math.round((session.transcript.length - 1) * 1.2));
   const record: SessionRecord = {
     id: session.id,
