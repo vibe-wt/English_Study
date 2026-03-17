@@ -61,6 +61,19 @@ npm run dev
 
 The repo now includes a real Expo / React Native client in [`mobile`](/Users/wutong/Code/English_Study/mobile).
 
+### Mobile Node version
+
+Use Node `22` for the Expo mobile app. Expo SDK 53 is stable on Node `20` or `22`; avoid Node `25`, which can cause `expo start` or simulator tooling to behave unpredictably.
+
+If you use `nvm`, switch before installing or starting the mobile app:
+
+```bash
+cd mobile
+nvm use
+```
+
+The recommended version is also pinned in [`mobile/.nvmrc`](/Users/wutong/Code/English_Study/mobile/.nvmrc), and [`mobile/package.json`](/Users/wutong/Code/English_Study/mobile/package.json) declares `node >=20 <23`.
+
 1. Install mobile dependencies:
 
 ```bash

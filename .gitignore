@@ -8,3 +8,4 @@ coverage
 .env.local
 mobile/node_modules
 mobile/.expo
+mobile/.expo-export
