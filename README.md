@@ -1,0 +1,135 @@
+# English Study Coach
+
+A lightweight AI English speaking coach app for personal daily practice. The product is optimized for one short loop: start fast, speak in English, get supportive feedback, save useful phrases, and review history without a heavy education-platform feel.
+
+## Product direction
+
+- Personal-use app, not a commercial learning platform
+- Open fast and start speaking quickly
+- Focus on speaking flow, follow-up questions, feedback, flashcards, and progress
+- Text-first MVP with a clean path for future speech input
+
+Detailed product and technical planning lives in [`docs/mvp-blueprint.md`](/Users/wutong/Code/English_Study/docs/mvp-blueprint.md).
+
+## MVP features
+
+- Home page with quick-start entry and lightweight trend snapshot
+- Practice page with AI-style English conversation and follow-up questions
+- Feedback page with score, strengths, improvements, rewrite, and memory sentence
+- Flashcards page generated from the session
+- History page with session log and trend view
+- API routes for session lifecycle, history, and stats
+- AI provider abstraction with a mock implementation
+- Database schema draft for future PostgreSQL persistence
+
+## Tech stack
+
+- Next.js App Router
+- React 19
+- TypeScript
+- Plain CSS
+
+### Why this stack
+
+- One repo for UI, route handlers, and server-side state is the fastest MVP path
+- TypeScript keeps the app, API routes, and AI service contract aligned
+- The AI layer is already isolated so real LLM/STT/TTS providers can be swapped in later
+
+## Run locally
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Copy environment template:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Start the dev server:
+
+```bash
+npm run dev
+```
+
+4. Open [http://localhost:3000](http://localhost:3000)
+
+## Environment variables
+
+See [`.env.example`](/Users/wutong/Code/English_Study/.env.example).
+
+- `AI_PROVIDER`: current provider switch, defaults to `mock`
+- `OPENAI_API_KEY`: reserved for a future real LLM provider
+- `DATABASE_URL`: reserved for persistence phase
+- `STT_PROVIDER` / `TTS_PROVIDER`: reserved for future speech pipeline work
+
+## Main flow
+
+1. Start practice
+2. Send English text input
+3. Receive a coach reply with a natural follow-up question
+4. End the session
+5. Review feedback
+6. Review flashcards
+7. Revisit history and learning trends
+
+## Project structure
+
+```text
+English_Study/
+├── app/
+│   ├── api/
+│   ├── feedback/
+│   ├── flashcards/
+│   ├── history/
+│   ├── practice/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+├── db/
+│   └── schema.sql
+├── docs/
+│   └── mvp-blueprint.md
+├── lib/
+│   ├── ai-service.ts
+│   ├── mock-ai-service.ts
+│   ├── session-store.ts
+│   ├── format.ts
+│   └── types.ts
+├── .env.example
+├── package.json
+└── tsconfig.json
+```
+
+## Current architecture notes
+
+- The app currently stores sessions in memory so the project stays runnable without infrastructure.
+- `lib/ai-service.ts` defines the coach provider contract.
+- `lib/mock-ai-service.ts` supplies the current mock implementation.
+- [`db/schema.sql`](/Users/wutong/Code/English_Study/db/schema.sql) contains the persistence-ready relational schema for `users`, `sessions`, `utterances`, `feedback_reports`, `flashcards`, `review_logs`, and `learning_stats`.
+
+## Assumptions
+
+- Single-user personal workflow for now, so there is no login friction in the MVP
+- Text input is the only active input mode in the UI
+- Speech input is reserved structurally through `inputMode` and future provider env vars
+- Restarting the server resets in-memory generated sessions
+- Seed sessions are included so feedback, flashcards, history, and trends are visible on first launch
+
+## Verification
+
+```bash
+npm run typecheck
+npm run build
+```
+
+## Next steps
+
+- Replace the in-memory store with PostgreSQL or Supabase persistence
+- Add a real LLM-backed coach provider
+- Add STT/TTS providers behind the same service abstraction
+- Persist flashcard review logs and learning stats
