@@ -6,3 +6,5 @@ coverage
 *.log
 *.tsbuildinfo
 .env.local
+mobile/node_modules
+mobile/.expo

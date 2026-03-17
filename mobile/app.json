@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "English Study Coach",
+    "slug": "english-study-coach-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#F5EFE7"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.vibewt.englishstudycoach"
+    },
+    "android": {
+      "package": "com.vibewt.englishstudycoach"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

@@ -57,6 +57,37 @@ npm run dev
 
 4. Open [http://localhost:3000](http://localhost:3000)
 
+## Run the mobile app
+
+The repo now includes a real Expo / React Native client in [`mobile`](/Users/wutong/Code/English_Study/mobile).
+
+1. Install mobile dependencies:
+
+```bash
+cd mobile
+npm install
+```
+
+2. Start Expo:
+
+```bash
+npm run start
+```
+
+If you want the mobile app to call the local web/API server, set the API base URL before starting Expo:
+
+```bash
+EXPO_PUBLIC_API_BASE_URL=http://YOUR_LOCAL_IP:3001 npm run start
+```
+
+For iOS Simulator on the same Mac, `http://localhost:3001` also works.
+
+3. Then open it with:
+
+- iOS Simulator via `npm run ios`
+- Android Emulator via `npm run android`
+- Expo Go by scanning the QR code
+
 ## Environment variables
 
 See [`.env.example`](/Users/wutong/Code/English_Study/.env.example).
@@ -127,6 +158,11 @@ English_Study/
 │   ├── session-store.ts
 │   ├── format.ts
 │   └── types.ts
+├── mobile/
+│   ├── App.tsx
+│   ├── app.json
+│   ├── package.json
+│   └── src/
 ├── .env.example
 ├── package.json
 └── tsconfig.json
