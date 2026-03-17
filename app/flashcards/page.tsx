@@ -18,16 +18,16 @@ export default async function FlashcardsPage({ searchParams }: FlashcardsPagePro
 
   return (
     <PageShell
-      eyebrow="Flashcards"
-      title="Save a few phrases worth reusing."
-      description="Keep the review light. The goal is not to memorize everything, only the useful phrases you can speak again tomorrow."
+      eyebrow="卡片"
+      title="把值得复用的表达留下来。"
+      description="这里不是背整本词典，而是把今天练习里真正有用、明天还能说出来的内容留下来。"
     >
       <main className="page-grid">
         {record ? (
           <>
             <SectionCard
-              title="From your latest session"
-              subtitle="Small review deck generated from the mock coach."
+              title="来自最近一次练习"
+              subtitle="根据本次对话自动生成的小卡片。"
             >
               <div className="flashcard-grid">
                 {record.flashcards.map((card) => (
@@ -42,16 +42,16 @@ export default async function FlashcardsPage({ searchParams }: FlashcardsPagePro
             </SectionCard>
             <div className="button-row">
               <Link className="button secondary" href={`/feedback?sessionId=${record.id}`}>
-                Back to feedback
+                返回反馈
               </Link>
               <Link className="button" href="/practice">
-                Practice again
+                再练一次
               </Link>
             </div>
           </>
         ) : (
-          <SectionCard title="No flashcards yet">
-            <p className="muted">Finish a session first, then review the generated phrases here.</p>
+          <SectionCard title="还没有卡片">
+            <p className="muted">先完成一轮练习，这里会出现自动生成的复习卡片。</p>
           </SectionCard>
         )}
       </main>

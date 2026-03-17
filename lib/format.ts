@@ -1,5 +1,5 @@
 export function formatSessionDate(value: string): string {
-  return new Intl.DateTimeFormat("en", {
+  return new Intl.DateTimeFormat("zh-CN", {
     month: "short",
     day: "numeric",
     hour: "numeric",
@@ -8,7 +8,7 @@ export function formatSessionDate(value: string): string {
 }
 
 export function formatDuration(minutes: number): string {
-  return `${minutes} min`;
+  return `${minutes} 分钟`;
 }
 
 export function clamp(value: number, min: number, max: number): number {

@@ -11,20 +11,20 @@ export function LearningTrendPanel({ trend }: LearningTrendProps) {
     <div className="trend-panel">
       <div className="trend-summary-grid">
         <article className="trend-summary-card">
-          <p className="stat-label">Last 7 days</p>
-          <strong>{trend.weeklySessions} sessions</strong>
+          <p className="stat-label">最近 7 天</p>
+          <strong>{trend.weeklySessions} 次</strong>
         </article>
         <article className="trend-summary-card">
-          <p className="stat-label">Practice time</p>
-          <strong>{trend.weeklyMinutes} min</strong>
+          <p className="stat-label">练习时长</p>
+          <strong>{trend.weeklyMinutes} 分钟</strong>
         </article>
         <article className="trend-summary-card">
-          <p className="stat-label">Average confidence</p>
+          <p className="stat-label">平均自信度</p>
           <strong>{trend.averageConfidence || "--"}</strong>
         </article>
       </div>
 
-      <div className="trend-bars" aria-label="Last 7 days speaking activity">
+      <div className="trend-bars" aria-label="最近 7 天口语练习情况">
         {trend.dailyActivity.map((day) => {
           const height = day.minutes > 0 ? Math.max((day.minutes / maxMinutes) * 100, 18) : 8;
 
@@ -33,7 +33,7 @@ export function LearningTrendPanel({ trend }: LearningTrendProps) {
               <div className="trend-track">
                 <div className="trend-fill" style={{ height: `${height}%` }} />
               </div>
-              <p className="trend-value">{day.minutes}m</p>
+              <p className="trend-value">{day.minutes}分</p>
               <p className="trend-label">{day.label}</p>
             </article>
           );
@@ -42,7 +42,7 @@ export function LearningTrendPanel({ trend }: LearningTrendProps) {
 
       <div className="trend-meta-grid">
         <div className="tag-block">
-          <p className="tag-block-title">Recurring focus</p>
+          <p className="tag-block-title">高频改进点</p>
           <div className="tag-list">
             {trend.focusAreas.length > 0 ? (
               trend.focusAreas.map((item) => (
@@ -51,13 +51,13 @@ export function LearningTrendPanel({ trend }: LearningTrendProps) {
                 </span>
               ))
             ) : (
-              <span className="tag">No focus area yet</span>
+              <span className="tag">还没有数据</span>
             )}
           </div>
         </div>
 
         <div className="tag-block">
-          <p className="tag-block-title">Useful phrases</p>
+          <p className="tag-block-title">值得复用的短语</p>
           <div className="tag-list">
             {trend.phraseHighlights.length > 0 ? (
               trend.phraseHighlights.map((phrase) => (
@@ -66,7 +66,7 @@ export function LearningTrendPanel({ trend }: LearningTrendProps) {
                 </span>
               ))
             ) : (
-              <span className="tag tag-accent">No phrases yet</span>
+              <span className="tag tag-accent">还没有短语</span>
             )}
           </div>
         </div>

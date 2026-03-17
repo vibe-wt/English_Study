@@ -14,19 +14,19 @@ export default function HistoryPage() {
 
   return (
     <PageShell
-      eyebrow="History"
-      title="Keep your progress visible."
-      description="A simple session log is enough for this MVP: topic, confidence, duration, and one takeaway worth repeating."
+      eyebrow="历史"
+      title="把你的进步看得见。"
+      description="这个 MVP 不做复杂数据面板，只保留最关键的练习记录、反馈分数和一句值得重复的话。"
     >
       <main className="page-grid">
         <SectionCard
-          title="Learning trend"
-          subtitle="Recent speaking activity, average confidence, common focus areas, and reusable phrases."
+          title="学习趋势"
+          subtitle="最近的练习频率、自信度、常见改进点和值得反复说的短语。"
         >
           <LearningTrendPanel trend={trend} />
         </SectionCard>
 
-        <SectionCard title="Recent sessions" subtitle="Newest first, with links back into the review flow.">
+        <SectionCard title="最近的练习记录" subtitle="按时间倒序，并且可以直接回到反馈和卡片。">
           <div className="history-list">
             {history.map((session) => (
               <article key={session.id} className="history-item">
@@ -39,14 +39,14 @@ export default function HistoryPage() {
                 </div>
                 <div className="history-meta">
                   <strong>{session.confidenceScore}</strong>
-                  <span>confidence</span>
+                  <span>自信度</span>
                 </div>
                 <div className="button-row">
                   <Link className="button secondary" href={`/feedback?sessionId=${session.id}`}>
-                    Feedback
+                    反馈
                   </Link>
                   <Link className="button secondary" href={`/flashcards?sessionId=${session.id}`}>
-                    Flashcards
+                    卡片
                   </Link>
                 </div>
               </article>

@@ -18,20 +18,20 @@ export default async function FeedbackPage({ searchParams }: FeedbackPageProps) 
 
   return (
     <PageShell
-      eyebrow="Feedback"
-      title="Supportive feedback after each session."
-      description="The report stays simple: what went well, what to improve, a more natural version, and one sentence worth remembering."
+      eyebrow="反馈"
+      title="每次练完，马上看到清晰又不打击人的反馈。"
+      description="这份复盘只保留最有用的四件事：哪里做得好、哪里可优化、更自然的表达、以及值得记住的一句话。"
     >
       <main className="page-grid">
         {record ? (
           <>
             <section className="score-panel">
-              <p className="eyebrow">Overall confidence</p>
+              <p className="eyebrow">整体自信度</p>
               <div className="score-badge">{record.feedback.overallScore}</div>
               <p className="muted">{record.topic}</p>
             </section>
 
-            <SectionCard title="What you did well">
+            <SectionCard title="你说得好的地方">
               <div className="insight-list">
                 {record.feedback.strengths.map((item) => (
                   <p key={item}>{item}</p>
@@ -39,7 +39,7 @@ export default async function FeedbackPage({ searchParams }: FeedbackPageProps) 
               </div>
             </SectionCard>
 
-            <SectionCard title="What can be improved">
+            <SectionCard title="可以继续优化的地方">
               <div className="insight-list">
                 {record.feedback.improvements.map((item) => (
                   <p key={item}>{item}</p>
@@ -54,11 +54,11 @@ export default async function FeedbackPage({ searchParams }: FeedbackPageProps) 
               </div>
             </SectionCard>
 
-            <SectionCard title="A more natural way to say it">
+            <SectionCard title="更自然的表达方式">
               <p className="callout-text">{record.feedback.naturalRewrite}</p>
             </SectionCard>
 
-            <SectionCard title="A sentence worth remembering">
+            <SectionCard title="建议记住的一句话">
               <p className="callout-text">{record.feedback.sentenceToRemember}</p>
               <div className="feedback-notes">
                 <p>{record.feedback.fluencyNote}</p>
@@ -69,16 +69,16 @@ export default async function FeedbackPage({ searchParams }: FeedbackPageProps) 
 
             <div className="button-row">
               <Link className="button" href={`/flashcards?sessionId=${record.id}`}>
-                Review flashcards
+                复习卡片
               </Link>
               <Link className="button secondary" href="/practice">
-                Start another session
+                再练一轮
               </Link>
             </div>
           </>
         ) : (
-          <SectionCard title="No feedback yet">
-            <p className="muted">Finish one practice session and your report will appear here.</p>
+          <SectionCard title="还没有反馈">
+            <p className="muted">先完成一轮练习，这里就会出现你的复盘结果。</p>
           </SectionCard>
         )}
       </main>

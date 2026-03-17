@@ -6,10 +6,10 @@ import { useRouter } from "next/navigation";
 import type { ChatMessage } from "@/lib/types";
 
 const TOPIC_HINTS = [
-  "daily routines",
-  "work updates",
-  "learning goals",
-  "weekend plans",
+  "日常安排",
+  "工作表达",
+  "学习目标",
+  "周末计划",
 ];
 
 type SessionStatus = "booting" | "ready" | "sending" | "finishing";
@@ -18,13 +18,13 @@ export function PracticeSession() {
   const router = useRouter();
   const [sessionId, setSessionId] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [topicHint, setTopicHint] = useState("daily routines");
+  const [topicHint, setTopicHint] = useState("日常安排");
   const [input, setInput] = useState("");
   const [status, setStatus] = useState<SessionStatus>("booting");
   const [error, setError] = useState("");
 
   useEffect(() => {
-    void createSession("daily routines");
+    void createSession("日常安排");
   }, []);
 
   async function createSession(nextTopic: string) {
@@ -72,7 +72,7 @@ export function PracticeSession() {
       | { error: string };
 
     if (!response.ok || "error" in payload) {
-      setError("error" in payload ? payload.error : "Unable to send your answer.");
+      setError("error" in payload ? payload.error : "发送失败，请稍后再试。");
       setStatus("ready");
       return;
     }
@@ -97,7 +97,7 @@ export function PracticeSession() {
     const payload = (await response.json()) as { id?: string; error?: string };
 
     if (!response.ok || !payload.id) {
-      setError(payload.error ?? "Unable to finish this session.");
+      setError(payload.error ?? "结束练习失败，请稍后再试。");
       setStatus("ready");
       return;
     }
@@ -129,9 +129,9 @@ export function PracticeSession() {
 
       <section className="section-card chat-panel">
         <div className="section-heading">
-          <h2>10-minute speaking flow</h2>
+          <h2>10 分钟口语练习</h2>
           <p>
-            Text-first MVP. Speak naturally now, with a clean path for speech input providers later.
+            当前先用文字练习。先把主流程跑顺，后面再接语音输入。
           </p>
         </div>
 
@@ -141,7 +141,7 @@ export function PracticeSession() {
               key={message.id}
               className={`chat-bubble ${message.role === "coach" ? "coach" : "learner"}`}
             >
-              <p className="chat-role">{message.role === "coach" ? "Coach" : "You"}</p>
+              <p className="chat-role">{message.role === "coach" ? "教练" : "你"}</p>
               <p>{message.text}</p>
             </article>
           ))}
@@ -152,7 +152,7 @@ export function PracticeSession() {
             className="textarea"
             disabled={status !== "ready"}
             onChange={(event) => setInput(event.target.value)}
-            placeholder="Try: Today I studied English for 15 minutes because I want to speak more confidently."
+            placeholder="试着直接用英文输入，例如：Today I practiced English for 15 minutes because I want to speak more confidently."
             rows={4}
             value={input}
           />
@@ -166,7 +166,7 @@ export function PracticeSession() {
               onClick={() => void sendMessage()}
               type="button"
             >
-              {status === "sending" ? "Sending..." : "Send answer"}
+              {status === "sending" ? "发送中..." : "发送回答"}
             </button>
             <button
               className="button secondary"
@@ -174,7 +174,7 @@ export function PracticeSession() {
               onClick={() => void finishSession()}
               type="button"
             >
-              {status === "finishing" ? "Finishing..." : "End session"}
+              {status === "finishing" ? "生成反馈中..." : "结束练习"}
             </button>
           </div>
         </div>
